@@ -1,0 +1,133 @@
+.dashboard {
+  min-height: 200px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.timeframe-selector {
+  display: flex;
+  gap: 10px;
+}
+
+.timeframe-selector button {
+  padding: 8px 16px;
+  border: 2px solid #667eea;
+  background: white;
+  color: #667eea;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.timeframe-selector button.active {
+  background: #667eea;
+  color: white;
+}
+
+.timeframe-selector button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.quote-main {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.price-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.current-price {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.price-change {
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 8px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.price-change.positive {
+  color: #10b981;
+  background: #d1fae5;
+}
+
+.price-change.negative {
+  color: #ef4444;
+  background: #fee2e2;
+}
+
+.quote-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.detail-label {
+  font-size: 0.85rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.detail-value.positive {
+  color: #10b981;
+}
+
+.detail-value.negative {
+  color: #ef4444;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .current-price {
+    font-size: 2rem;
+  }
+  
+  .quote-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

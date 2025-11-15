@@ -1,0 +1,22 @@
+{
+  "name": "crypto-stock-tracker",
+  "version": "1.0.0",
+  "description": "Crypto & Stock Market Tracker with real-time prices, charts, and portfolio simulation",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\" \"npm run ml-service\"",
+    "server": "cd server && nodemon index.js",
+    "client": "cd client && npm run dev",
+    "ml-service": "cd ml_service && python -m uvicorn main:app --reload --port 8000",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "train-models": "cd ml_service && python -c \"import requests; requests.post('http://localhost:8000/api/train/all')\""
+  },
+  "keywords": ["crypto", "stock", "tracker", "alpha-vantage"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.2"
+  }
+}
+
